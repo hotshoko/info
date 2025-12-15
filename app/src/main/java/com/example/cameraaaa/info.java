@@ -13,35 +13,28 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-public class info extends AppCompatActivity {
+import com.example.cameraaaa.R;
 
+
+public class info extends AppCompatActivity {
+    @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_info);
+        ImageView avi =findViewById(R.id.avatar);
+        TextView tv = findViewById(R.id.information);
+
+        Intent infoextra = getIntent();
+        String name = infoextra.getStringExtra("name");
+        String address = infoextra.getStringExtra("address");
+        String gender = infoextra.getStringExtra("gender");
+        int age = infoextra.getIntExtra("AGE", 0);
+        Bitmap bitmap = infoextra.getParcelableExtra("BITMAP");
 
 
-        public class info extends AppCompatActivity {
-            @SuppressLint("MissingInflatedId")
-            @Override
-            protected void onCreate(Bundle savedInstanceState) {
-                super.onCreate(savedInstanceState);
-                setContentView(R.layout.activity_info);
-                ImageView avi =findViewById(R.id.avatar);
-                TextView tv = findViewById(R.id.information);
+        avi.setImageBitmap(bitmap);
+        tv.setText("your name is "+name+" your address is "+address+" you are a "+gender+" you are "+age+" years old");
 
-                Intent infoextra = getIntent();
-                String name = infoextra.getStringExtra("name");
-                String address = infoextra.getStringExtra("address");
-                String gender = infoextra.getStringExtra("gender");
-                int age = infoextra.getIntExtra("AGE", 0);
-                Bitmap bitmap = infoextra.getParcelableExtra("BITMAP");
-
-
-                avi.setImageBitmap(bitmap);
-                tv.setText("your name is "+name+" your address is "+address+" you are a "+gender+" you are "+age+" years old");
-
-            }
-        }
     }
 }

@@ -9,9 +9,12 @@ import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.CalendarView;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.RadioButton;
 import android.widget.Spinner;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.Nullable;
@@ -20,17 +23,19 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.example.cameraaaa.R;
+
+import java.util.Calendar;
+
 public class MainActivity extends AppCompatActivity {
-
-    private EditText nameet, adet;
-    private String name, address, gender;
+    private EditText nameEt,addressEt;
+    private String name,address;
     private int age;
-    private Spinner spinner;
-    private RadioButton malerb;
-    private Button cambtn, gobtn;
+    private RadioButton maleRB;
+    private String gender;
+    private Button cambtn,go;
+    private Spinner ageSpinner;
     private Bitmap bitmap;
-
-
 
 
     @SuppressLint("MissingInflatedId")
@@ -39,14 +44,14 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        nameet = findViewById(R.id.nameet);
-        adet = findViewById(R.id.adet);
-        spinner = findViewById(R.id.spinner);
-        malerb = findViewById(R.id.malerb);
         cambtn = findViewById(R.id.cambtn);
-        gobtn = findViewById(R.id.gobtn);
+        go = findViewById(R.id.gobtn);
+        nameEt = findViewById(R.id.nameET);
+        addressEt = findViewById(R.id.addressET);
+        maleRB = findViewById(R.id.maleRB);
+        ageSpinner = findViewById(R.id.spinner);
 
-        Integer [] ages = new Integer[100];
+        Integer[] ages = new Integer[100];
         for (int i = 0; i < 100; i++) {
             ages[i] = i + 1;
         }
@@ -55,9 +60,10 @@ public class MainActivity extends AppCompatActivity {
                 new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, ages);
 
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        spinner.setAdapter(adapter);
+        ageSpinner.setAdapter(adapter);
 
-        spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+        // When age changes in Spinner
+        ageSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
                 age = position + 1;
@@ -67,6 +73,9 @@ public class MainActivity extends AppCompatActivity {
             public void onNothingSelected(AdapterView<?> parent) {}
         });
 
+
+
+
         cambtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -74,22 +83,13 @@ public class MainActivity extends AppCompatActivity {
                 startActivityForResult(cam,10);
             }
         });
-
-        void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
-            super.onActivityResult(requestCode, resultCode, data);
-            if(requestCode==10)
-                if(resultCode==RESULT_OK){
-                    bitmap=(Bitmap) data.getExtras().get("data");
-                }
-        }
-
-        Intent infoAc=new Intent(this,info.class);
-        gobtn.setOnClickListener(new View.OnClickListener() {
+        Intent infoAc=new Intent(this, com.example.cameraaaa.info.class);
+        go.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                name=nameet.getText().toString();
-                address=adet.getText().toString();
-                if(malerb.isChecked())
+                name=nameEt.getText().toString();
+                address=addressEt.getText().toString();
+                if(maleRB.isChecked())
                     gender="male";
                 else
                     gender="female";
@@ -103,6 +103,18 @@ public class MainActivity extends AppCompatActivity {
 
             }
         });
+    }
 
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if(requestCode==10)
+            if(resultCode==RESULT_OK){
+                bitmap=(Bitmap) data.getExtras().get("data");
+            }
+    }
+
+    public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+        age = position + 1;
     }
 }
